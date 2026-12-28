@@ -32,17 +32,29 @@ agent = create_agent(
 )
 
 # Chat loop
-while True:
-    question = input("\nYou: ")
+# while True:
+#     question = input("\nYou: ")
 
-    if question.lower() in ["exit", "quit"]:
-        print("Goodbye!")
-        break
+#     if question.lower() in ["exit", "quit"]:
+#         print("Goodbye!")
+#         break
+
+#     response = agent.invoke({
+#         "messages": [
+#             {"role": "user", "content": question}
+#         ]
+#     })
+
+#     print("\nAI:", response["messages"][-1].content)
+def get_agent_response(question: str):
 
     response = agent.invoke({
         "messages": [
-            {"role": "user", "content": question}
+            {
+                "role": "user",
+                "content": question
+            }
         ]
     })
 
-    print("\nAI:", response["messages"][-1].content)
+    return response["messages"][-1].content
